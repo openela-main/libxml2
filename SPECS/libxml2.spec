@@ -1,6 +1,6 @@
 Name:           libxml2
 Version:        2.12.5
-Release:        15%{?dist}.2
+Release:        15%{?dist}.3
 Summary:        Library providing XML and HTML support
 
 # list.c, dict.c and few others use ISC-Veillard
@@ -64,6 +64,16 @@ Patch19:        libxml2-2.12.5-CVE-2026-74860.patch
 # https://gitlab.gnome.org/GNOME/libxml2/-/commit/c2e233fc1b341685fc99621b2768b503f777a72e
 # https://redhat.atlassian.net/browse/RHEL-215570
 Patch20:        libxml2-2.12.5-CVE-2026-11979.patch
+# https://gitlab.gnome.org/GNOME/libxml2/-/merge_requests/503
+# https://redhat.atlassian.net/browse/RHEL-321114
+# https://redhat.atlassian.net/browse/RHEL-321122
+Patch21:        libxml2-2.12.5-CVE-2026-137067.patch
+# https://redhat.atlassian.net/browse/RHEL-321133
+# https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1208
+Patch22:        libxml2-2.12.5-CVE-2026-137072.patch
+# https://redhat.atlassian.net/browse/RHEL-321134
+# https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1212
+Patch23:        libxml2-2.12.5-CVE-2026-137073.patch
 
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  gcc
@@ -204,6 +214,11 @@ popd
 %{python3_sitelib}/__pycache__/drv_libxml2.*
 
 %changelog
+* Mon Dec 07 2026 David King <dking@redhat.com> - 2.12.5-15.3
+- Fix CVE-2026-137067 and CVE-2026-137068 (RHEL-321114 and RHEL-321122)
+- Fix CVE-2026-137072 (RHEL-321133)
+- Fix CVE-2026-137073 (RHEL-321134)
+
 * Tue Oct 13 2026 David King <dking@redhat.com> - 2.12.5-15.2
 - Fix CVE-2026-11979 (RHEL-215570)
 
