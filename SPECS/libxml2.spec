@@ -1,6 +1,6 @@
 Name:           libxml2
 Version:        2.9.13
-Release:        18%{?dist}.1
+Release:        18%{?dist}.2
 Summary:        Library providing XML and HTML support
 
 License:        MIT
@@ -72,12 +72,30 @@ Patch27:        libxml2-2.9.13-CVE-2026-6653.patch
 # https://issues.redhat.com/browse/RHEL-215572
 # https://gitlab.gnome.org/GNOME/libxml2/-/commit/c2e233fc1b341685fc99621b2768b503f777a72e
 Patch28:        libxml2-2.9.13-CVE-2026-11979.patch
+# https://gitlab.gnome.org/GNOME/libxml2/-/merge_requests/503
+# https://redhat.atlassian.net/browse/RHEL-321116
+# https://redhat.atlassian.net/browse/RHEL-321117
+Patch29:        libxml2-2.9.13-CVE-2026-137067.patch
+# https://redhat.atlassian.net/browse/RHEL-321129
+# https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1208
+Patch30:        libxml2-2.9.13-CVE-2026-137072.patch
+# https://redhat.atlassian.net/browse/RHEL-321132
+# https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1212
+Patch31:        libxml2-2.9.13-CVE-2026-137073.patch
+# https://redhat.atlassian.net/browse/RHEL-321145
+# https://gitlab.gnome.org/GNOME/libxml2/-/issues/1213
+Patch32:        libxml2-2.9.13-CVE-2026-137075.patch
+# https://gitlab.gnome.org/GNOME/libxml2/-/commit/649ddb4b2fe90ab0a5e8f6eb87c18eed7d07380a
+# https://redhat.atlassian.net/browse/RHEL-249283
+Patch33:        libxml2-2.9.13-python3-tests.patch
 
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(liblzma)
+# For Patch29.
+BuildRequires:  autoconf automake libtool
 
 %description
 This library allows to manipulate XML files. It includes support
@@ -140,6 +158,7 @@ find doc -type f -executable -print -exec chmod 0644 {} ';'
 rm python/{libxml2-py.c,libxml2-py.h,libxml2-export.c}
 
 %build
+autoreconf --force --install
 %configure --with-python=%{__python3}
 %make_build
 
@@ -200,6 +219,13 @@ gzip -9 -c doc/libxml2-api.xml > doc/libxml2-api.xml.gz
 %{python3_sitearch}/libxml2mod.so
 
 %changelog
+* Mon Dec 07 2026 David King <dking@redhat.com> - 2.9.13-18.2
+- Fix CVE-2026-137067 and CVE-2026-137068 (RHEL-321116 and RHEL-321117)
+- Fix CVE-2026-137072 (RHEL-321129)
+- Fix CVE-2026-137073 (RHEL-321132)
+- Fix CVE-2026-137075 (RHEL-321145)
+- Port some tests to Python 3 (RHEL-249283)
+
 * Tue Oct 13 2026 David King <dking@redhat.com> - 2.9.13-18.1
 - Fix CVE-2026-6653 (RHEL-215621)
 - Fix CVE-2026-11979 (RHEL-215572)
