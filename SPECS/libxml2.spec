@@ -7,7 +7,7 @@
 
 Name:           libxml2
 Version:        2.9.7
-Release:        21%{?dist}.10
+Release:        21%{?dist}.11
 Summary:        Library providing XML and HTML support
 
 License:        MIT
@@ -114,11 +114,26 @@ Patch44:         libxml2-2.15.0-CVE-2026-86138.patch
 # https://github.com/GNOME/libxml2/commit/6b3a736c0edc74ceec3d82f5252499d7911b3a58
 # https://issues.redhat.com/browse/RHEL-269184
 Patch45:         libxml2-2.15.4-CVE-2026-86142.patch
+# https://gitlab.gnome.org/GNOME/libxml2/-/merge_requests/503
+# https://redhat.atlassian.net/browse/RHEL-321111
+# https://redhat.atlassian.net/browse/RHEL-321113
+Patch46:        libxml2-2.9.7-CVE-2026-137067.patch
+# https://redhat.atlassian.net/browse/RHEL-321127
+# https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1208
+Patch47:        libxml2-2.9.13-CVE-2026-137072.patch
+# https://redhat.atlassian.net/browse/RHEL-321130
+# https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1212
+Patch48:        libxml2-2.9.13-CVE-2026-137073.patch
+# https://redhat.atlassian.net/browse/RHEL-321148
+# https://gitlab.gnome.org/GNOME/libxml2/-/issues/1213
+Patch49:        libxml2-2.9.13-CVE-2026-137075.patch
 
 BuildRequires:  gcc
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(liblzma)
+# For Patch46.
+BuildRequires:  autoconf automake libtool
 
 %description
 This library allows to manipulate XML files. It includes support
@@ -198,6 +213,7 @@ at parse time or later once the document has been modified.
 find doc -type f -executable -print -exec chmod 0644 {} ';'
 
 %build
+autoreconf --force --install
 %if %{with python2}
 mkdir py2
 %endif # with python2
@@ -285,6 +301,12 @@ gzip -9 -c doc/libxml2-api.xml > doc/libxml2-api.xml.gz
 %{python3_sitearch}/libxml2mod.so
 
 %changelog
+* Mon Dec 07 2026 David King <dking@redhat.com> - 2.9.13-18.2
+- Fix CVE-2026-137067 and CVE-2026-137068 (RHEL-321111 and RHEL-321113)
+= Fix CVE-2026-137072 (RHEL-321127)
+- Fix CVE-2026-137073 (RHEL-321130)
+- Fix CVE-2026-137075 (RHEL-321148)
+
 * Thu Sep 24 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.9.7-21.10
 - Fix CVE-2026-86144 (RHEL-269184)
 
